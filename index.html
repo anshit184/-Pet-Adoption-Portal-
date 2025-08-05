@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Adoption Portal - Find Your Perfect Companion</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 150px 0 100px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="paw" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="5" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="15" cy="10" r="1.5" fill="rgba(255,255,255,0.1)"/><circle cx="5" cy="10" r="1.5" fill="rgba(255,255,255,0.1)"/><circle cx="10" cy="15" r="3" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23paw)"/></svg>') repeat;
+            opacity: 0.1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #ff6b6b;
+            color: white;
+            padding: 15px 40px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            animation: fadeInUp 1s ease 0.4s both;
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.3);
+        }
+
+        .cta-button:hover {
+            background: #ff5252;
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 107, 107, 0.4);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #333;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 2rem;
+            border-radius: 20px;
+            background: linear-gradient(145deg, #f0f0f0, #ffffff);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .feature-card p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* Pet Categories */
+        .categories {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .category-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .category-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .category-card p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .pet-count {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            background: #ff6b6b;
+            color: white;
+            border-radius: 20px;
+            padding: 5px 12px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        /* Pet Gallery */
+        .pet-gallery {
+            padding: 100px 0;
+            background: white;
+            display: none;
+        }
+
+        .pet-gallery.active {
+            display: block;
+        }
+
+        .gallery-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+        }
+
+        .back-button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .back-button:hover {
+            background: #5a6fd8;
+            transform: translateX(-5px);
+        }
+
+        .pets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .pet-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .pet-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .pet-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .pet-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 0;
+        }
+
+        .pet-image.no-image {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .pet-info {
+            padding: 1.5rem;
+        }
+
+        .pet-name {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .pet-details {
+            color: #666;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .pet-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .pet-tag {
+            background: #f0f0f0;
+            color: #666;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+        }
+
+        .adopt-button {
+            width: 100%;
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .adopt-button:hover {
+            background: #ff5252;
+            transform: translateY(-2px);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            margin: 2rem;
+            padding: 2rem;
+            border-radius: 20px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .close-button {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .close-button:hover {
+            color: #333;
+        }
+
+        .modal-pet-image {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            color: white;
+            margin-bottom: 2rem;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .modal-pet-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+
+        .modal-pet-image.no-image {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .modal-pet-name {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        .modal-pet-details {
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 2rem;
+        }
+
+        .contact-form {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-top: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .submit-button {
+            width: 100%;
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-button:hover {
+            background: #5a6fd8;
+        }
+
+        /* Statistics */
+        .stats {
+            padding: 80px 0;
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .stat-item h3 {
+            font-size: 3rem;
+            color: #ff6b6b;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Success Stories */
+        .stories {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .stories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .story-card {
+            background: linear-gradient(145deg, #f8f9fa, #e9ecef);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .story-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .pet-avatar {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            margin-right: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .story-info h4 {
+            color: #333;
+            margin-bottom: 0.25rem;
+        }
+
+        .story-info p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .story-text {
+            color: #555;
+            line-height: 1.7;
+            font-style: italic;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .contact-item {
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-item h4 {
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .contact-item p, .contact-item a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+        }
+
+        .contact-item a:hover {
+            color: white;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .features-grid, .categories-grid, .stories-grid, .pets-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .gallery-header {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .modal-content {
+                margin: 1rem;
+                padding: 1.5rem;
+            }
+        }
+
+        /* Smooth Scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Loading Animation */
+        .loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+
+        .loading.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            border-top: 5px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading" id="loading">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <a href="#" class="logo" onclick="showHome()">🐾 PetAdopt</a>
+            <ul class="nav-links">
+                <li><a href="#home" onclick="showHome()">Home</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#categories">Categories</a></li>
+                <li><a href="#stories">Stories</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <div id="home-content">
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Find Your Perfect Companion</h1>
+                    <p>Connect loving pets with caring families. Every animal deserves a loving home, and every family deserves the joy of a furry friend.</p>
+                    <a href="#categories" class="cta-button">Start Adopting Today</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features" id="features">
+            <div class="container">
+                <h2 class="section-title">Why Choose Our Pet Adoption Portal?</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🏠</div>
+                        <h3>Safe & Secure</h3>
+                        <p>All pets are health-checked, vaccinated, and come from verified shelters and rescue organizations.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">❤️</div>
+                        <h3>Perfect Matching</h3>
+                        <p>Our advanced matching system helps you find pets that fit your lifestyle, living situation, and preferences.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🔍</div>
+                        <h3>Easy Search</h3>
+                        <p>Search by breed, age, size, location, and special needs to find exactly what you're looking for.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📱</div>
+                        <h3>Mobile Friendly</h3>
+                        <p>Browse and adopt on any device with our responsive design and user-friendly interface.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🎯</div>
+                        <h3>24/7 Support</h3>
+                        <p>Get help anytime with our dedicated support team ready to assist with your adoption journey.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🌟</div>
+                        <h3>Post-Adoption Care</h3>
+                        <p>Receive ongoing support, training resources, and healthcare guidance after adoption.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pet Categories -->
+        <section class="categories" id="categories">
+            <div class="container">
+                <h2 class="section-title">Find Your Perfect Pet</h2>
+                <div class="categories-grid">
+                    <div class="category-card" onclick="showPets('dogs')">
+                        <div class="pet-count">12 available</div>
+                        <div class="category-icon">🐕</div>
+                        <h3>Dogs</h3>
+                        <p>Loyal companions ready for walks and cuddles</p>
+                    </div>
+                    <div class="category-card" onclick="showPets('cats')">
+                        <div class="pet-count">8 available</div>
+                        <div class="category-icon">🐱</div>
+                        <h3>Cats</h3>
+                        <p>Independent and affectionate feline friends</p>
+                    </div>
+                    <div class="category-card" onclick="showPets('rabbits')">
+                        <div class="pet-count">5 available</div>
+                        <div class="category-icon">🐰</div>
+                        <h3>Rabbits</h3>
+                        <p>Gentle and playful hoppers for any home</p>
+                    </div>
+                    <div class="category-card" onclick="showPets('birds')">
+                        <div class="pet-count">7 available</div>
+                        <div class="category-icon">🐦</div>
+                        <h3>Birds</h3>
+                        <p>Colorful and intelligent feathered companions</p>
+                    </div>
+                    <div class="category-card" onclick="showPets('small')">
+                        <div class="pet-count">6 available</div>
+                        <div class="category-icon">🐹</div>
+                        <h3>Small Pets</h3>
+                        <p>Hamsters, guinea pigs, and other tiny friends</p>
+                    </div>
+                    <div class="category-card" onclick="showPets('reptiles')">
+                        <div class="pet-count">4 available</div>
+                        <div class="category-icon">🐢</div>
+                        <h3>Reptiles</h3>
+                        <p>Unique and fascinating cold-blooded companions</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Statistics -->
+        <section class="stats">
+            <div class="container">
+                <h2 class="section-title">Our Impact</h2>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <h3>15,000+</h3>
+                        <p>Successful Adoptions</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>500+</h3>
+                        <p>Partner Shelters</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>25,000+</h3>
+                        <p>Happy Families</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>99%</h3>
+                        <p>Satisfaction Rate</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Success Stories -->
+        <section class="stories" id="stories">
+            <div class="container">
+                <h2 class="section-title">Success Stories</h2>
+                <div class="stories-grid">
+                    <div class="story-card">
+                        <div class="story-header">
+                            <div class="pet-avatar">🐕</div>
+                            <div class="story-info">
+                                <h4>Max & Sarah</h4>
+                                <p>Adopted 3 months ago</p>
+                            </div>
+                        </div>
+                        <p class="story-text">"Max has brought so much joy to our family. He's energetic, loving, and has already learned so many tricks. The adoption process was smooth and the support has been amazing!"</p>
+                    </div>
+                    <div class="story-card">
+                        <div class="story-header">
+                            <div class="pet-avatar">🐱</div>
+                            <div class="story-info">
+                                <h4>Luna & Michael</h4>
+                                <p>Adopted 6 months ago</p>
+                            </div>
+                        </div>
+                        <p class="story-text">"Luna is the perfect apartment cat. She's calm, affectionate, and loves to curl up on my lap while I work from home. I can't imagine life without her now."</p>
+                    </div>
+                    <div class="story-card">
+                        <div class="story-header">
+                            <div class="pet-avatar">🐰</div>
+                            <div class="story-info">
+                                <h4>Buddy & Emma</h4>
+                                <p>Adopted 1 year ago</p>
+                            </div>
+                        </div>
+                        <p class="story-text">"Buddy has been the perfect addition to our family. Our kids love playing with him, and he's so gentle and patient. The whole family adores him!"</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="contact" id="contact">
+            <div class="container">
+                <h2 class="section-title">Get In Touch</h2>
+                <p style="font-size: 1.2rem; margin-bottom: 2rem;">Ready to find your perfect companion? We're here to help!</p>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <h4>📧 Email</h4>
+                        <p><a href="mailto:anshit.mahajan@petadopt.com">anshit.mahajan@petadopt.com</a></p>
+                    </div>
+                    <div class="contact-item">
+                        <h4>📱 Phone</h4>
+                        <p><a href="tel:+919876543210">+91 9876543210</a></p>
+                    </div>
+                    <div class="contact-item">
+                        <h4>🏢 Address</h4>
+                        <p>Pet Adoption Center<br>Jammu, Jammu and Kashmir</p>
+                    </div>
+                    <div class="contact-item">
+                        <h4>⏰ Hours</h4>
+                        <p>Mon-Fri: 9AM-6PM<br>Weekends: 10AM-4PM</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Pet Gallery -->
+    <section class="pet-gallery" id="pet-gallery">
+        <div class="container">
+            <div class="gallery-header">
+                <button class="back-button" onclick="showHome()">← Back to Home</button>
+                <h2 class="section-title" id="gallery-title">Available Pets</h2>
+            </div>
+            <div class="pets-grid" id="pets-grid">
+                <!-- Pet cards will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Pet Details Modal -->
+    <div class="modal" id="pet-modal">
+        <div class="modal-content">
+            <button class="close-button" onclick="closeModal()">&times;</button>
+            <div class="modal-pet-image" id="modal-pet-image">🐕</div>
+            <h2 class="modal-pet-name" id="modal-pet-name">Pet Name</h2>
+            <div class="modal-pet-details" id="modal-pet-details">
+                <!-- Pet details will be loaded here -->
+            </div>
+            <div class="contact-form">
+                <h3 style="margin-bottom: 1rem; color: #333;">Interested in adopting this pet?</h3>
+                <form onsubmit="submitAdoptionForm(event)">
+                    <div class="form-group">
+                        <label for="applicant-name">Your Name</label>
+                        <input type="text" id="applicant-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="applicant-email">Email Address</label>
+                        <input type="email" id="applicant-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="applicant-phone">Phone Number</label>
+                        <input type="tel" id="applicant-phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="applicant-message">Why would you like to adopt this pet?</label>
+                        <textarea id="applicant-message" rows="4" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-button">Submit Adoption Request</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Pet Adoption Portal. Created by <strong>Anshit Mahajan</strong>. All rights reserved.</p>
+            <p style="margin-top: 0.5rem; opacity: 0.8;">Connecting loving pets with caring families since 2020</p>
+        </div>
+    </footer>
+
+    <script>
+        // Pet Database
+        const petsDatabase = {
+            dogs: [
+                {
+                    id: 1,
+                    name: "Max",
+                    emoji: "🐕",
+                    image: "https://images.unsplash.com/photo-1552053831-71594a27632d?w=400&h=300&fit=crop", // Add this line
+                    breed: "Golden Retriever",
+                    age: "3 years",
+                    gender: "Male",
+                    size: "Large",
+                    personality: "Friendly, Energetic, Loyal",
+                    description: "Max is a beautiful Golden Retriever who loves playing fetch and going on long walks. He's great with kids and other dogs. Max is house-trained and knows basic commands. He's looking for an active family who can give him plenty of exercise and love.",
+                    health: "Fully vaccinated, neutered, microchipped",
+                    tags: ["Family-friendly", "Good with kids", "Active"]
+                },
+                {
+                    id: 2,
+                    name: "Bella",
+                    emoji: "🦮",
+                    image: "https://images.unsplash.com/photo-1518717758536-85ae29035b6d?w=400&h=300&fit=crop",
+                    breed: "Labrador Mix",
+                    age: "2 years",
+                    gender: "Female",
+                    size: "Medium",
+                    personality: "Gentle, Intelligent, Playful",
+                    description: "Bella is a sweet Labrador mix with a gentle nature. She's very intelligent and learns quickly. Bella loves to play but also enjoys quiet time cuddling. She would do well in any loving home.",
+                    health: "Fully vaccinated, spayed, microchipped",
+                    tags: ["Gentle", "Smart", "Cuddly"]
+                },
+                {
+                    id: 3,
+                    name: "Rocky",
+                    emoji: "🐕‍🦺",
+                    image: "https://images.unsplash.com/photo-1589941013453-ec89f33b5e95?w=400&h=300&fit=crop",
+                    breed: "German Shepherd",
+                    age: "4 years",
+                    gender: "Male",
+                    size: "Large",
+                    personality: "Protective, Loyal, Intelligent",
+                    description: "Rocky is a noble German Shepherd with a protective nature. He's very loyal and forms strong bonds with his family. Rocky needs an experienced dog owner who can provide firm but loving guidance.",
+                    health: "Fully vaccinated, neutered, microchipped",
+                    tags: ["Protective", "Loyal", "Needs experience"]
+                },
+                {
+                    id: 4,
+                    name: "Daisy",
+                    emoji: "🐕",
+                    image: "https://images.unsplash.com/photo-1544717297-fa95b6ee9643?w=400&h=300&fit=crop",
+                    breed: "Beagle",
+                    age: "1 year",
+                    gender: "Female",
+                    size: "Small",
+                    personality: "Curious, Friendly, Energetic",
+                    description: "Daisy is a young Beagle with boundless energy and curiosity. She loves exploring and following scents. Daisy is very social and gets along well with everyone she meets.",
+                    health: "Fully vaccinated, spayed, microchipped",
+                    tags: ["Young", "Energetic", "Social"]
+                }
+            ],
+            cats: [
+                {
+                    id: 5,
+                    name: "Luna",
+                    emoji: "🐱",
+                    image: "https://images.unsplash.com/photo-1574158622682-e40e69881006?w=400&h=300&fit=crop",
+                    breed: "Maine Coon",
+                    age: "2 years",
+                    gender: "Female",
+                    size: "Large",
+                    personality: "Calm, Affectionate, Independent",
+                    description: "Luna is a gorgeous Maine Coon with a calm and affectionate personality. She enjoys being petted but also values her independence. Luna is perfect for someone who wants a loving but low-maintenance companion.",
+                    health: "Fully vaccinated, spayed, microchipped",
+                    tags: ["Calm", "Independent", "Low-maintenance"]
+                },
+                {
+                    id: 6,
+                    name: "Oliver",
+                    emoji: "🐈",
+                    image: "https://images.unsplash.com/photo-1596854407944-bf87f6fdd49e?w=400&h=300&fit=crop",
+                    breed: "British Shorthair",
+                    age: "3 years",
+                    gender: "Male",
+                    size: "Medium",
+                    personality: "Gentle, Quiet, Loyal",
+                    description: "Oliver is a handsome British Shorthair with a gentle and quiet nature. He's very loyal to his humans and enjoys peaceful environments. Oliver would thrive in a calm household.",
+                    health: "Fully vaccinated, neutered, microchipped",
+                    tags: ["Gentle", "Quiet", "Loyal"]
+                },
+                {
+                    id: 7,
+                    name: "Mia",
+                    emoji: "🐾",
+                    image: "https://images.unsplash.com/photo-1513245543132-31f507417b26?w=400&h=300&fit=crop",
+                    breed: "Siamese Mix",
+                    age: "1 year",
+                    gender: "Female",
+                    size: "Small",
+                    personality: "Playful, Vocal, Social",
+                    description: "Mia is a beautiful Siamese mix who loves to chat and play. She's very social and enjoys being the center of attention. Mia would do best in a home where she gets plenty of interaction.",
+                    health: "Fully vaccinated, spayed, microchipped",
+                    tags: ["Playful", "Vocal", "Attention-seeking"]
+                }
+            ],
+            rabbits: [
+                {
+                    id: 8,
+                    name: "Bunny",
+                    emoji: "🐰",
+                    image: "https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?w=400&h=300&fit=crop",
+                    breed: "Holland Lop",
+                    age: "1 year",
+                    gender: "Female",
+                    size: "Small",
+                    personality: "Gentle, Curious, Social",
+                    description: "Bunny is an adorable Holland Lop with floppy ears and a gentle nature. She's very curious and loves to explore. Bunny enjoys being petted and is great with children.",
+                    health: "Vaccinated, spayed, health checked",
+                    tags: ["Gentle", "Kid-friendly", "Curious"]
+                },
+                {
+                    id: 9,
+                    name: "Cocoa",
+                    emoji: "🐇",
+                    image: "https://images.unsplash.com/photo-1452570053594-1b985dfe8c81?w=400&h=300&fit=crop",
+                    breed: "Mini Rex",
+                    age: "2 years",
+                    gender: "Male",
+                    size: "Small",
+                    personality: "Calm, Affectionate, Easy-going",
+                    description: "Cocoa is a sweet Mini Rex with incredibly soft fur. He's very calm and affectionate, enjoying gentle pets and quiet companionship. Cocoa is perfect for someone looking for a peaceful pet.",
+                    health: "Vaccinated, neutered, health checked",
+                    tags: ["Calm", "Soft fur", "Easy-going"]
+                }
+            ],
+            birds: [
+                {
+                    id: 10,
+                    name: "Charlie",
+                    emoji: "🦜",
+                    image: "https://images.unsplash.com/photo-1544923408-75c5cef46f14?w=400&h=300&fit=crop",
+                    breed: "Cockatiel",
+                    age: "2 years",
+                    gender: "Male",
+                    size: "Small",
+                    personality: "Social, Vocal, Intelligent",
+                    description: "Charlie is a charming Cockatiel who loves to whistle and mimic sounds. He's very social and enjoys interacting with people. Charlie would thrive with an owner who can spend time with him daily.",
+                    health: "Health checked, wing-clipped",
+                    tags: ["Social", "Vocal", "Interactive"]
+                },
+                {
+                    id: 11,
+                    name: "Sunny",
+                    emoji: "🐦",
+                    image: "https://images.unsplash.com/photo-1551024506-0bccd828d307?w=400&h=300&fit=crop",
+                    breed: "Canary",
+                    age: "1 year",
+                    gender: "Female",
+                    size: "Small",
+                    personality: "Cheerful, Musical, Independent",
+                    description: "Sunny is a bright yellow Canary with a beautiful singing voice. She's cheerful and relatively independent, making her perfect for someone who enjoys bird songs but wants a lower-maintenance pet.",
+                    health: "Health checked, quarantined",
+                    tags: ["Musical", "Independent", "Cheerful"]
+                }
+            ],
+            small: [
+                {
+                    id: 12,
+                    name: "Peanut",
+                    emoji: "🐹",
+                    image: "https://images.unsplash.com/photo-1425082661705-1834bfd09dca?w=400&h=300&fit=crop",
+                    breed: "Syrian Hamster",
+                    age: "6 months",
+                    gender: "Male",
+                    size: "Small",
+                    personality: "Active, Curious, Playful",
+                    description: "Peanut is an adorable Syrian Hamster who loves to run on his wheel and explore tunnels. He's very active in the evenings and enjoys playing with toys. Perfect for someone who wants a small, entertaining pet.",
+                    health: "Health checked, comes with habitat",
+                    tags: ["Active", "Entertaining", "Small space"]
+                },
+                {
+                    id: 13,
+                    name: "Ginger",
+                    emoji: "🐹",
+                    image: "https://images.unsplash.com/photo-1548767797-d8c844163c4c?w=400&h=300&fit=crop",
+                    breed: "Guinea Pig",
+                    age: "1 year",
+                    gender: "Female",
+                    size: "Small",
+                    personality: "Social, Gentle, Vocal",
+                    description: "Ginger is a sweet Guinea Pig who loves vegetables and gentle pets. She's quite vocal and will 'wheek' when she hears the treat bag. Ginger would love a companion guinea pig or lots of human attention.",
+                    health: "Health checked, comes with supplies",
+                    tags: ["Social", "Vocal", "Vegetable lover"]
+                }
+            ],
+            reptiles: [
+                {
+                    id: 14,
+                    name: "Spike",
+                    emoji: "🦎",
+                    image: "https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=400&h=300&fit=crop",
+                    breed: "Bearded Dragon",
+                    age: "2 years",
+                    gender: "Male",
+                    size: "Medium",
+                    personality: "Calm, Docile, Low-maintenance",
+                    description: "Spike is a gentle Bearded Dragon who enjoys basking under his heat lamp. He's very calm and docile, making him perfect for reptile beginners. Spike comes with his complete habitat setup.",
+                    health: "Health checked, comes with terrarium",
+                    tags: ["Beginner-friendly", "Low-maintenance", "Calm"]
+                },
+                {
+                    id: 15,
+                    name: "Shelly",
+                    emoji: "🐢",
+                    image: "https://images.unsplash.com/photo-1437622368342-7a3d73a34c8f?w=400&h=300&fit=crop",
+                    breed: "Red-Eared Slider",
+                    age: "3 years",
+                    gender: "Female",
+                    size: "Medium",
+                    personality: "Peaceful, Hardy, Long-lived",
+                    description: "Shelly is a beautiful Red-Eared Slider turtle who loves swimming and basking. She's very hardy and can live for many decades with proper care. Shelly needs an experienced reptile keeper with adequate space.",
+                    health: "Health checked, needs large aquarium",
+                    tags: ["Long-lived", "Needs experience", "Aquatic"]
+                }
+            ]
+        };
+
+        // Current state
+        let currentCategory = '';
+        let currentPet = null;
+
+        // Loading screen
+        window.addEventListener('load', function() {
+            const loading = document.getElementById('loading');
+            setTimeout(() => {
+                loading.classList.add('hidden');
+            }, 1000);
+        });
+
+        // Show pets by category
+        function showPets(category) {
+            currentCategory = category;
+            const homeContent = document.getElementById('home-content');
+            const petGallery = document.getElementById('pet-gallery');
+            const galleryTitle = document.getElementById('gallery-title');
+            const petsGrid = document.getElementById('pets-grid');
+
+            // Update title
+            const categoryNames = {
+                dogs: 'Dogs Available for Adoption',
+                cats: 'Cats Available for Adoption',
+                rabbits: 'Rabbits Available for Adoption',
+                birds: 'Birds Available for Adoption',
+                small: 'Small Pets Available for Adoption',
+                reptiles: 'Reptiles Available for Adoption'
+            };
+            galleryTitle.textContent = categoryNames[category];
+
+            // Hide home content and show gallery
+            homeContent.classList.add('hidden');
+            petGallery.classList.add('active');
+
+            // Clear and populate pets grid
+            petsGrid.innerHTML = '';
+            const pets = petsDatabase[category] || [];
+
+            pets.forEach(pet => {
+                const petCard = document.createElement('div');
+                petCard.className = 'pet-card';
+                petCard.onclick = () => showPetDetails(pet);
+
+                petCard.innerHTML = `
+                    <div class="pet-image ${pet.image ? '' : 'no-image'}">
+                        ${pet.image ? `<img src="${pet.image}" alt="${pet.name}" loading="lazy">` : pet.emoji}
+                    </div>
+                    <div class="pet-info">
+                        <div class="pet-name">${pet.name}</div>
+                        <div class="pet-details">
+                            <strong>Breed:</strong> ${pet.breed}<br>
+                            <strong>Age:</strong> ${pet.age}<br>
+                            <strong>Gender:</strong> ${pet.gender}<br>
+                            <strong>Size:</strong> ${pet.size}
+                        </div>
+                        <div class="pet-tags">
+                            ${pet.tags.map(tag => `<span class="pet-tag">${tag}</span>`).join('')}
+                        </div>
+                        <button class="adopt-button" onclick="event.stopPropagation(); showPetDetails(${JSON.stringify(pet).replace(/"/g, '&quot;')})">
+                            Learn More & Adopt
+                        </button>
+                    </div>
+                `;
+
+                petsGrid.appendChild(petCard);
+            });
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Show home content
+        function showHome() {
+            const homeContent = document.getElementById('home-content');
+            const petGallery = document.getElementById('pet-gallery');
+
+            homeContent.classList.remove('hidden');
+            petGallery.classList.remove('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Show pet details in modal
+        function showPetDetails(pet) {
+            currentPet = pet;
+            const modal = document.getElementById('pet-modal');
+            const modalImage = document.getElementById('modal-pet-image');
+            const modalName = document.getElementById('modal-pet-name');
+            const modalDetails = document.getElementById('modal-pet-details');
+
+            // Set image or emoji
+            if (pet.image) {
+                modalImage.innerHTML = `<img src="${pet.image}" alt="${pet.name}" loading="lazy">`;
+                modalImage.classList.remove('no-image');
+            } else {
+                modalImage.innerHTML = pet.emoji;
+                modalImage.classList.add('no-image');
+            }
+            modalName.textContent = pet.name;
+            modalDetails.innerHTML = `
+                <p><strong>Breed:</strong> ${pet.breed}</p>
+                <p><strong>Age:</strong> ${pet.age}</p>
+                <p><strong>Gender:</strong> ${pet.gender}</p>
+                <p><strong>Size:</strong> ${pet.size}</p>
+                <p><strong>Personality:</strong> ${pet.personality}</p>
+                <p><strong>Health Status:</strong> ${pet.health}</p>
+                <br>
+                <p><strong>About ${pet.name}:</strong></p>
+                <p>${pet.description}</p>
+            `;
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Close modal
+        function closeModal() {
+            const modal = document.getElementById('pet-modal');
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Submit adoption form
+        function submitAdoptionForm(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('applicant-name').value;
+            const email = document.getElementById('applicant-email').value;
+            const phone = document.getElementById('applicant-phone').value;
+            const message = document.getElementById('applicant-message').value;
+
+            // Simulate form submission
+            alert(`Thank you, ${name}! Your adoption request for ${currentPet.name} has been submitted. We'll contact you at ${email} within 24 hours to discuss the next steps.`);
+            
+            // Reset form
+            event.target.reset();
+            closeModal();
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target && !document.getElementById('home-content').classList.contains('hidden')) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll effect to header
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(255, 255, 255, 0.98)';
+            } else {
+                header.style.background = 'rgba(255, 255, 255, 0.95)';
+            }
+        });
+
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards and sections
+        document.querySelectorAll('.feature-card, .category-card, .story-card, .stat-item, .pet-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Add counter animation for statistics
+        function animateCounter(element, target) {
+            let current = 0;
+            const increment = target / 100;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                }
+                element.textContent = Math.floor(current).toLocaleString() + (target >= 1000 ? '+' : '%');
+            }, 20);
+        }
+
+        // Start counter animation when stats section is visible
+        const statsObserver = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const statNumbers = [15000, 500, 25000, 99];
+                    const statElements = document.querySelectorAll('.stat-item h3');
+                    statElements.forEach((el, index) => {
+                        animateCounter(el, statNumbers[index]);
+                    });
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        statsObserver.observe(document.querySelector('.stats'));
+
+        // Add some interactive feedback
+        document.querySelector('.cta-button').addEventListener('click', function(e) {
+            e.preventDefault();
+            this.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                this.style.transform = 'scale(1)';
+            }, 150);
+            document.querySelector('#categories').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener('click', function(event) {
+            const modal = document.getElementById('pet-modal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        });
+
+        // Close modal with Escape key
+        window.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
